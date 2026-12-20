@@ -4,6 +4,6 @@
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
 		<TreatWarningsAsErrors>false</TreatWarningsAsErrors>
-		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+		<!--		<ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>-->
 	</PropertyGroup>
 </Project>
