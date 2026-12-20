@@ -1,0 +1,11 @@
+@Webshop.Api_HostAddress = http://localhost:5228
+
+GET {{Webshop.Api_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{Webshop.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
