@@ -2,8 +2,8 @@ namespace Webshop.Api.Entities;
 
 public class Order
 {
-	public int Id { get; set; }
-	public int UserId { get; set; }
+	public Guid Id { get; set; } = Guid.NewGuid();
+	public Guid UserId { get; set; }
 	public User User { get; set; } = null!;
 	public OrderStatus Status { get; set; } = OrderStatus.Pending;
 	public decimal TotalAmount { get; set; }

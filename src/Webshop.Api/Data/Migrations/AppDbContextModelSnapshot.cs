@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261220183249_InitialCreate";
+    public override string LastMigrationId => "20261220192653_UseGuidIds";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -29,11 +29,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Webshop.Api.Entities.Category", b =>
             {
-                var id = b.Property<int>("Id")
+                b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("integer");
-
-                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+                    .HasColumnType("uuid");
 
                 b.Property<string>("Name")
                     .IsRequired()
@@ -52,11 +50,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Webshop.Api.Entities.Order", b =>
             {
-                var id = b.Property<int>("Id")
+                b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("integer");
-
-                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+                    .HasColumnType("uuid");
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("timestamp with time zone");
@@ -74,8 +70,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasPrecision(18, 2)
                     .HasColumnType("numeric(18,2)");
 
-                b.Property<int>("UserId")
-                    .HasColumnType("integer");
+                b.Property<Guid>("UserId")
+                    .HasColumnType("uuid");
 
                 b.HasKey("Id");
 
@@ -90,17 +86,15 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Webshop.Api.Entities.OrderItem", b =>
             {
-                var id = b.Property<int>("Id")
+                b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("integer");
+                    .HasColumnType("uuid");
 
-                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+                b.Property<Guid>("OrderId")
+                    .HasColumnType("uuid");
 
-                b.Property<int>("OrderId")
-                    .HasColumnType("integer");
-
-                b.Property<int>("ProductId")
-                    .HasColumnType("integer");
+                b.Property<Guid>("ProductId")
+                    .HasColumnType("uuid");
 
                 b.Property<int>("Quantity")
                     .HasColumnType("integer");
@@ -123,9 +117,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Webshop.Api.Entities.ProcessedWebhookEvent", b =>
             {
-                b.Property<int>("Id")
+                b.Property<string>("Id")
                     .HasMaxLength(255)
-                    .HasColumnType("integer");
+                    .HasColumnType("character varying(255)");
 
                 b.Property<DateTime>("ProcessedAt")
                     .HasColumnType("timestamp with time zone");
@@ -137,14 +131,12 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Webshop.Api.Entities.Product", b =>
             {
-                var id = b.Property<int>("Id")
+                b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("integer");
+                    .HasColumnType("uuid");
 
-                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
-
-                b.Property<int>("CategoryId")
-                    .HasColumnType("integer");
+                b.Property<Guid>("CategoryId")
+                    .HasColumnType("uuid");
 
                 b.Property<string>("Description")
                     .IsRequired()
@@ -185,11 +177,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Webshop.Api.Entities.StockReservation", b =>
             {
-                var id = b.Property<int>("Id")
+                b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("integer");
-
-                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+                    .HasColumnType("uuid");
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("timestamp with time zone");
@@ -197,11 +187,11 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.Property<DateTime>("ExpiresAt")
                     .HasColumnType("timestamp with time zone");
 
-                b.Property<int>("OrderId")
-                    .HasColumnType("integer");
+                b.Property<Guid>("OrderId")
+                    .HasColumnType("uuid");
 
-                b.Property<int>("ProductId")
-                    .HasColumnType("integer");
+                b.Property<Guid>("ProductId")
+                    .HasColumnType("uuid");
 
                 b.Property<int>("Quantity")
                     .HasColumnType("integer");
@@ -224,11 +214,9 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         modelBuilder.Entity("Webshop.Api.Entities.User", b =>
             {
-                var id = b.Property<int>("Id")
+                b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("integer");
-
-                NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(id);
+                    .HasColumnType("uuid");
 
                 b.Property<DateTime>("CreatedAt")
                     .HasColumnType("timestamp with time zone");

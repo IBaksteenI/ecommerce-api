@@ -2,12 +2,12 @@ namespace Webshop.Api.Entities;
 
 public class Product
 {
-	public int Id { get; set; }
+	public Guid Id { get; set; } = Guid.NewGuid();
 	public string Name { get; set; } = string.Empty;
 	public string Description { get; set; } = string.Empty;
 	public decimal Price { get; set; }
 	public int StockQuantity { get; set; }
-	public int CategoryId { get; set; }
+	public Guid CategoryId { get; set; }
 	public Category Category { get; set; } = null!;
 
 	public uint Version { get; set; }
